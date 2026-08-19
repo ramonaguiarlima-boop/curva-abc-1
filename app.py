@@ -33,7 +33,7 @@ def header_row(df):
     return 2
 
 def parse_sheet(path, category):
-    df=pd.read_excel(path, sheet_name=category, header=None, engine="pyxlsb")
+    df=pd.read_excel(path, sheet_name=category, header=None, engine="calamine")
     if df.empty: return []
     h=header_row(df)
     headers=df.iloc[h].tolist()
@@ -100,7 +100,7 @@ def parse_sheet(path, category):
 
 def get_period(path):
     for cat in ("Adorlan","Palexis"):
-        df=pd.read_excel(path,sheet_name=cat,header=None,engine="pyxlsb",nrows=1)
+        df=pd.read_excel(path,sheet_name=cat,header=None,engine="calamine",nrows=1)
         vals=[s(x) for x in df.iloc[0].tolist() if s(x)]
         if vals: return " — ".join(vals)
     return "Período não identificado"
